@@ -1169,12 +1169,6 @@ ${rangesString}
           >
             ⚡ Estilos de Aguja
           </button>
-          <button
-            className={`nav-button ${vistaActual === 'needles' ? 'active' : ''}`}
-            onClick={() => setVistaActual('needles')}
-          >
-            ⚡ Estilos de Aguja
-          </button>
         </nav>
       </header>
       
@@ -3155,7 +3149,7 @@ ${rangesString}
         borderTop: '1px solid #e9ecef'
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
-          <h3>� Instalación y Uso</h3>
+          <h3>📦 Instalación y Uso</h3>
           <div style={{ 
             backgroundColor: '#f8f8f8', 
             padding: '20px', 

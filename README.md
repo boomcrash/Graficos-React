@@ -1,38 +1,56 @@
-# Librería de gráficos para React
+# React Charts Library (TypeScript)
 
-![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+![React](https://img.shields.io/badge/React%2019-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white)
 
-Componentes de visualización de datos reutilizables para tableros e indicadores, construidos con React, TypeScript y Chart.js. Un único componente (`ComponenteSimplificado`) renderiza distintos gráficos según la propiedad `tipo`.
+**Demo en vivo:** https://boomcrash.github.io/Graficos-React/
 
-## Componentes
+Librería de componentes de gráficos reutilizables para tableros, construida con React, TypeScript y Chart.js. Un único componente `<Grafico tipo="..." />` renderiza 17 tipos de visualización. Incluye un playground interactivo que genera el código del componente mientras se configura.
 
-- **Gauge (tacómetro):** gráfico semicircular con rangos de color y seis estilos de aguja (`default`, `arrow`, `triangle`, `diamond`, `modern`, `minimal`).
-- **Card de indicadores:** tarjetas con ícono, nombre y valor (numérico o porcentual), con cuatro modos de alineación.
-- **Progreso vertical:** barra con subdivisiones, valores absolutos o porcentuales y título configurable.
+![Demo interactivo](docs/demo.png)
 
-Todos se configuran por props tipadas con colores, tamaños y valores. La referencia completa de propiedades y ejemplos está en [README_Simplificado.md](./README_Simplificado.md).
+## Qué incluye
 
-## Ejemplo
+- **14 tipos de gráfico:** líneas, área, barras verticales, horizontales, agrupadas y apiladas, multi-eje, circular, dona, área polar, radar, dispersión, burbujas y tacómetro (gauge).
+- **Widgets de indicadores:** tarjeta de estadística, card de indicadores con Material Icons y barra de progreso vertical.
+- **Tacómetro configurable:** rangos de color, seis estilos de aguja, valores mínimo y máximo, y símbolos ($, %).
+- **Etiquetas de datos** con `chartjs-plugin-datalabels`: color, fondo, tamaño, padding y bordes.
+- **Playground:** título, leyenda, ejes y altura en vivo, con el código JSX listo para copiar.
+- **Props tipadas** en `GraficoInterfaces.ts`.
+
+![Galería](docs/galeria.png)
+
+## Uso
 
 ```tsx
-<ComponenteSimplificado
+import { Grafico } from './components';
+
+<Grafico
+  tipo="line"
+  data={{
+    labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+    datasets: [{ label: 'Ventas 2024', data: [65, 59, 80, 81, 56, 55] }],
+  }}
+  mostrarEtiquetas
+/>
+
+<Grafico
   tipo="gauge"
-  width="300px"
-  height="200px"
   gaugeProps={{
     ranges: [
-      { from: 0, to: 30, color: '#ff4444' },
-      { from: 30, to: 70, color: '#ffaa00' },
-      { from: 70, to: 100, color: '#44aa44' },
+      { from: 0, to: 70, color: '#d32f2f' },
+      { from: 70, to: 90, color: '#fbc02d' },
+      { from: 90, to: 100, color: '#388e3c' },
     ],
-    value: 75,
+    value: 85,
     isPercent: true,
     showValue: true,
   }}
 />
 ```
+
+La referencia completa de propiedades está en [README_Simplificado.md](./README_Simplificado.md).
 
 ## Ejecutar
 
@@ -41,14 +59,13 @@ npm install
 npm start
 ```
 
-Para los íconos de las tarjetas, incluye la fuente Material Icons en `public/index.html`.
-
 ## Estructura
 
 ```
 src/
+  App.tsx                          playground y galería
   components/
-    Graphics/Grafico.tsx            componente principal
-    Graphics/GraficoInterfaces.ts   tipos de las props
-    GraphicsData/datosEjemplo.ts    datos de ejemplo
+    Graphics/Grafico.tsx           componente principal
+    Graphics/GraficoInterfaces.ts  tipos de las props
+    GraphicsData/datosEjemplo.ts   datos de ejemplo
 ```
