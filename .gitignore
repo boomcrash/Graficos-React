@@ -21,3 +21,13 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# IDE y cache
+.idea/
+.vs/
+__pycache__/
+*.pyc
+node_modules/
+venv/
+.env
+
